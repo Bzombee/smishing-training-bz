@@ -285,7 +285,7 @@ function showCorrectFeedback(message) {
 // Show incorrect feedback
 function showIncorrectFeedback(message, userAction) {
   feedbackOverlay.className = 'feedback-overlay show feedback-incorrect';
-  feedbackTitle.textContent = 'Not Quite';
+  feedbackTitle.textContent = 'Incorrect';
   
   let feedbackText = '';
   
