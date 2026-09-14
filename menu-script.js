@@ -46,7 +46,7 @@ function loadProgress() {
 
 // Save progress to localStorage
 function saveProgress() {
-  localStorage.setItem('whathack_progress', JSON.stringify(userProgress));
+  localStorage.setItem('smishing_progress', JSON.stringify(userProgress));
 }
 
 // Render message list
