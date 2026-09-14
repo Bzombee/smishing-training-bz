@@ -65,7 +65,7 @@ Server running on http://localhost:8000
  
 Open your browser and navigate to:
  
-- **Training Menu**: http://localhost:8000/menu.html
+- **Training Menu**: http://localhost:8000 or append /menu.html
 ## Usage
  
 ### For Students/Trainees
