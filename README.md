@@ -60,14 +60,14 @@ npm start
 
 You should see:
 ```
-server running on http://localhost:3000
+server running on http://localhost:8000
 
 
 ### 4. Access the Application
 
 Open your browser and navigate to:
 
-- **Training Menu**: http://localhost:3000/menu.html
+- **Training Menu**: http://localhost:8000/menu.html
 
 
 ## Usage
@@ -257,13 +257,13 @@ Edit `messages.json`:
 Edit `server.js`:
 
 ```javascript
-const PORT = 3000; // Change to your preferred port
+const PORT = 8000; // Change to your preferred port
 ```
 
 Also update API URL in `script.js`:
 
 ```javascript
-const API_BASE_URL = 'http://localhost:3000/api';
+const API_BASE_URL = 'http://localhost:8000/api';
 ```
 
 
