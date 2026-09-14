@@ -1,1 +1,3 @@
 node_modules/
+statistics/*
+!statistics/stats_go_in_here.txt

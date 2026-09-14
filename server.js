@@ -13,7 +13,7 @@ app.use(express.json()); // Parse JSON bodies
 app.use(express.static('.')); // Serve static files from current directory
 
 // Path to statistics file
-const STATS_FILE = path.join(__dirname, 'user-statistics.json');
+const STATS_FILE = path.join(__dirname, 'statistics/user-statistics.json');
 
 // Initialize statistics file if it doesn't exist
 async function initializeStatsFile() {
@@ -36,7 +36,7 @@ app.post('/api/log-button-click', async (req, res) => {
       return res.status(400).json({ success: false, error: 'Missing required fields' });
     }
 
-    const userLogFile = path.join(__dirname, `${userId}-logs.txt`);
+    const userLogFile = path.join(__dirname, `statistics/${userId}-logs.txt`);
 
     const now = new Date().toISOString();
     const logEntry = `${now} ${userId} ${action}\n`;
