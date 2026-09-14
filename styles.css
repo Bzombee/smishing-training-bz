@@ -6,8 +6,8 @@
 
 
 .container {
-  width: 47vh;
-  height: 97vh;
+  width: min(calc(100vw - 24px), 48.45dvh, 430px);
+  height: min(calc(100dvh - 24px), 206.4vw, 888px);
   display: flex;
   justify-content: center;
 }
@@ -62,12 +62,6 @@
 }
 
 @media (max-width: 600px) {
-  .container {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-  }
   .btn {
   padding: 3px 2px;
   font-size: 15px;
@@ -106,11 +100,11 @@
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 0;
 }
 
 
@@ -148,7 +142,6 @@ body {
 .menu-button {
   font-size: 24px;
   color: #007aff;
-  cursor: pointer;
   width: 30px;
   text-align: center;
 }
@@ -417,14 +410,23 @@ body {
 
 /* Responsive */
 @media (max-width: 480px) {
+  .container {
+    width: 100vw;
+    height: 100dvh;
+  }
+
   .phone-frame {
     border-radius: 0;
-    height: 100vh;
+    height: 100%;
     max-width: 100%;
   }
-  
-  body {
-    padding: 0;
+
+  .status-bar {
+    padding-top: max(8px, env(safe-area-inset-top));
+  }
+
+  .action-buttons {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
   }
 }
 

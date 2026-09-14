@@ -7,16 +7,16 @@
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 0;
 }
 
 .container {
-  width: 43vh;
-  height: 90vh;
+  width: min(calc(100vw - 24px), 47.78dvh, 430px);
+  height: min(calc(100dvh - 24px), 209.3vw, 900px);
   display: flex;
   justify-content: center;
 }
@@ -406,14 +406,23 @@ body {
 
 /* Responsive */
 @media (max-width: 480px) {
+  .container {
+    width: 100vw;
+    height: 100dvh;
+  }
+
   .phone-frame {
     border-radius: 0;
-    height: 100vh;
+    height: 100%;
     max-width: 100%;
   }
 
-  body {
-    padding: 0;
+  .status-bar {
+    padding-top: max(8px, env(safe-area-inset-top));
+  }
+
+  .bottom-nav {
+    padding-bottom: max(2px, env(safe-area-inset-bottom));
   }
 }
 
@@ -439,12 +448,6 @@ body {
 }
 
 @media (max-width: 600px) {
-  .container {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-  }
 .progress-container {
   background: #f8f9fa;
   padding: 4px 8px;
