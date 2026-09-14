@@ -16,7 +16,7 @@ const acceptBtn = document.getElementById('acceptBtn');
 const questionBtn = document.getElementById('questionBtn');
 const blockBtn = document.getElementById('blockBtn');
 const feedbackOverlay = document.getElementById('feedbackOverlay');
-const feedbackIcon = document.getElementById('feedbackIcon');
+//const feedbackIcon = document.getElementById('feedbackIcon');
 const feedbackTitle = document.getElementById('feedbackTitle');
 const feedbackMessage = document.getElementById('feedbackMessage');
 const continueBtn = document.getElementById('continueBtn');
@@ -24,7 +24,7 @@ const progressBar = document.getElementById('progressBar');
 const progressText = document.getElementById('progressText');
 const actionButtons = document.getElementById('actionButtons');
 const backButton = document.querySelector('.back-button');
-const scoreContainer = document.getElementById('score-container');
+//const scoreContainer = document.getElementById('score-container');
 // Initialize user ID (create or retrieve from localStorage)
 function initializeUser() {
   // Check if user ID exists in localStorage
