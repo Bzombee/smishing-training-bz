@@ -16,7 +16,7 @@ const acceptBtn = document.getElementById('acceptBtn');
 const questionBtn = document.getElementById('questionBtn');
 const blockBtn = document.getElementById('blockBtn');
 const feedbackOverlay = document.getElementById('feedbackOverlay');
-//const feedbackIcon = document.getElementById('feedbackIcon');
+const feedbackIcon = document.getElementById('feedbackIcon');
 const feedbackTitle = document.getElementById('feedbackTitle');
 const feedbackMessage = document.getElementById('feedbackMessage');
 const continueBtn = document.getElementById('continueBtn');
@@ -24,7 +24,7 @@ const progressBar = document.getElementById('progressBar');
 const progressText = document.getElementById('progressText');
 const actionButtons = document.getElementById('actionButtons');
 const backButton = document.querySelector('.back-button');
-//const scoreContainer = document.getElementById('score-container');
+const scoreContainer = document.getElementById('score-container');
 // Initialize user ID (create or retrieve from localStorage)
 function initializeUser() {
   // Check if user ID exists in localStorage
@@ -240,16 +240,10 @@ function handleAction(action) {
 // Show feedback when user clicks "Question"
 function showQuestionFeedback(message) {
   feedbackOverlay.className = 'feedback-overlay show feedback-info';
-  feedbackTitle.textContent = 'Analysis';
-  
-  let feedbackText = message.questionFeedback || 'Look carefully at this message. Key indicators: ';
-  
-  feedbackText += '\r\n';
-  if (message.cues && message.cues.length > 0) {
-    feedbackText += message.cues.map((cue, index) => `${index + 1}. ${cue}`).join('\r\n');
-  }
-  feedbackMessage.textContent = feedbackText;
-  
+  feedbackTitle.textContent = 'Hint';
+
+  feedbackMessage.textContent = message.questionFeedback || 'Look carefully at the sender, any links, and the tone of this message.';
+
   // After viewing, user can still make a choice
   continueBtn.textContent = 'Got it';
   continueBtn.onclick = () => {
@@ -263,12 +257,9 @@ function showCorrectFeedback(message) {
   feedbackOverlay.className = 'feedback-overlay show feedback-correct';
   feedbackTitle.textContent = 'Correct!';
   
-  let feedbackText = '';
-  if (message.correctAction === 'block') {
-    feedbackText = 'Good catch! This was indeed a suspicious message.';
-  } else {
-    feedbackText = 'Well done! This was a legitimate message.';
-  }
+  let feedbackText = message.correctFeedback || (message.correctAction === 'block'
+    ? 'Good catch! This was indeed a suspicious message.'
+    : 'Well done! This was a legitimate message.');
   
   if (message.cues && message.cues.length > 0) {
     feedbackText += '\n\nKey indicators:\n• ' + message.cues.join('\n• ');
@@ -287,19 +278,9 @@ function showIncorrectFeedback(message, userAction) {
   feedbackOverlay.className = 'feedback-overlay show feedback-incorrect';
   feedbackTitle.textContent = 'Incorrect';
   
-  let feedbackText = '';
-  
-  // Use custom incorrect feedback if available
-  if (message.incorrectFeedback && message.incorrectFeedback[userAction]) {
-    feedbackText = message.incorrectFeedback[userAction];
-  } else {
-    // Generate default feedback
-    if (message.correctAction === 'block') {
-      feedbackText = 'This message was actually suspicious and should have been blocked.';
-    } else {
-      feedbackText = 'This was actually a legitimate message.';
-    }
-  }
+  let feedbackText = message.incorrectFeedback || (message.correctAction === 'block'
+    ? 'This message was actually suspicious and should have been blocked.'
+    : 'This was actually a legitimate message.');
   
   if (message.cues && message.cues.length > 0) {
     feedbackText += '\n\nWatch for:\n• ' + message.cues.join('\n• ');

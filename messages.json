@@ -1,5 +1,4 @@
 [
-  
   {
     "id": 1,
     "sender": "Smishing Defense Training",
@@ -10,97 +9,182 @@
       "No suspicious links or requests",
       "No urgency language or threats"
     ],
-    "questionFeedback": "This is the legitimate welcome message for the Smishing Defense Training tool. It provides information about the tool and how to play, and doesn't contain any suspicious links or requests.",
-    "incorrectFeedback": {
-      "block": "This is the legitimate welcome message for the Smishing Defense Training tool. It doesn't contain any suspicious links or requests, and doesn't use urgency language or threats. There's no need to block this message.",
-      "question": null
-    }
-  },  
+    "questionFeedback": "Take a look at who this is from and what it's asking you to do. Does it request any personal information, or push you to click a link quickly?",
+    "correctFeedback": "This is the legitimate welcome message for the Smishing Defense Training tool. It provides information about the tool and how to play, and doesn't contain any suspicious links or requests.",
+    "incorrectFeedback": "This is the legitimate welcome message for the Smishing Defense Training tool. It doesn't contain any suspicious links or requests, and doesn't use urgency language or threats. There's no need to block this message."
+  },
   {
     "id": 2,
-    "sender": "689234",
-    "content": "URGENT ACTION REQUIRED: Your account will be suspended in 24 hours due to suspicious activity. Click here immediately to verify your identity: http://wells-fargo-secure.net/verify",
+    "sender": "44 7300 517015",
+    "content": "The USPS package has arrived at the warehouse and cannot be delivered due to incomplete address information. Please confirm your address in the link. Ready to ship when changes are complete https:// https://uspostal.after-salescenter.xyz",
     "correctAction": "block",
     "cues": [
-      "Urgency language ('URGENT', '24 hours')",
-      "Suspicious URL (wells-fargo-secure.net instead of wellsfargo.com)",
-      "Threats of account suspension",
-      "Requests immediate action"
+      "Suspicious link (.xyz domain)",
+      "Requesting personal info",
+      "Urgent delivery threat"
     ],
-    "questionFeedback": "This message uses several common smishing tactics. Notice the urgent language trying to create panic, the suspicious URL that mimics but isn't the real Wells Fargo domain, and the threat of account suspension to pressure you into clicking.",
-    "incorrectFeedback": {
-      "accept": "This is a smishing attempt! Legitimate banks never send urgent messages with links asking you to verify your account. The URL 'wells-fargo-secure.net' is not the official Wells Fargo domain (wellsfargo.com). Always verify by going directly to the official website or calling the bank.",
-      "question": null
-    }
+    "questionFeedback": "Check the web address carefully and think about whether postal services usually ask for address updates through random links.",
+    "correctFeedback": "Good catch! This is a classic delivery scam using an obscure .xyz domain to steal personal address information.",
+    "incorrectFeedback": "This is a smishing attempt! Never click external links to confirm addresses. Official postal services use official domains, not obscure sites like .xyz."
   },
   {
     "id": 3,
-    "sender": "Amazon",
-    "content": "Your Amazon order #123-4567890-1234567 has shipped! Expected delivery: Friday, Feb 14. Track your package in your orders.",
-    "correctAction": "accept",
+    "sender": "(714) 767-2601",
+    "content": "hey Michael, how are you doing man? Check this controversial video out before it gets banned. Guess who this is (-: ju11n.xyz/hXwQ9T2DpP 13:10",
+    "correctAction": "block",
     "cues": [
-      "Specific order number format",
-      "Reasonable delivery timeframe",
-      "No suspicious links or requests",
-      "Professional, calm tone"
+      "Artificial urgency ('before it gets banned')",
+      "Shortened/suspicious URL",
+      "Impersonation/Unknown sender"
     ],
-    "questionFeedback": "This appears to be a legitimate shipping notification. It includes a proper Amazon order number format, gives a specific delivery date, doesn't pressure you to click links, and uses professional language without urgency tactics.",
-    "incorrectFeedback": {
-      "block": "This is actually a legitimate Amazon shipping notification. It has all the hallmarks of a real message: specific order number, reasonable delivery timeframe, and no pressure to click suspicious links. Not all messages are threats!",
-      "question": null
-    }
+    "questionFeedback": "Look at the tone of the message, the unknown contact number, and the shortened web link. Does it try to make you curious or rushed?",
+    "correctFeedback": "Great job spoting this! The message uses social engineering, artificial urgency, and a suspicious link to trick you into visiting a malicious site.",
+    "incorrectFeedback": "This is a smishing message! Unfamiliar senders linking to controversial videos via shortened or unknown URLs are high-risk lures."
   },
   {
     "id": 4,
-    "sender": "IRS Tax Center",
-    "content": "You have a pending tax refund of $1,847.32. To claim your refund, please verify your SSN and banking information at: irs-refund-portal.com/claim",
+    "sender": "19144464726",
+    "content": "citii bank: Please visit here and complete your debit pin again: https://bit.ly/35Xs2rW5",
     "correctAction": "block",
     "cues": [
-      "IRS never initiates contact via text/messaging",
-      "Suspicious domain (not irs.gov)",
-      "Requests sensitive information (SSN, banking)",
-      "Too-good-to-be-true refund offer"
+      "Impersonating a bank",
+      "Requesting sensitive PIN info",
+      "Shortened URL (bit.ly)",
+      "Misspelled bank name ('citii')"
     ],
-    "questionFeedback": "Major red flags here! The IRS NEVER initiates contact through messaging apps or texts. They only contact taxpayers by mail. The URL 'irs-refund-portal.com' is not the official IRS website (irs.gov), and requesting your SSN and banking info is a huge warning sign.",
-    "incorrectFeedback": {
-      "accept": "This is a dangerous smishing scam! The IRS never initiates contact via text or messaging - only through official mail. The domain is fake (real IRS is irs.gov), and no legitimate organization will ask for your SSN and banking info through a link. This is identity theft in action.",
-      "question": null
-    }
+    "questionFeedback": "Examine the spelling of the bank name, the type of information requested, and where the link leads.",
+    "correctFeedback": "Spot on! Banks will never ask for your debit PIN over a text message, especially using a shortened link and misspelled branding.",
+    "incorrectFeedback": "This is a dangerous scam! Sharing sensitive credentials like your debit PIN via text links compromises your bank account immediately."
   },
   {
     "id": 5,
-    "sender": "IT Department",
-    "content": "Hi team, our email server will undergo scheduled maintenance tonight from 11 PM to 2 AM EST. You may experience brief interruptions. No action needed on your part. - Mike from IT",
-    "correctAction": "accept",
+    "sender": "flx.custaccnts-restrtourmmbrship-connectedd...43",
+    "content": "We regret to inform you that your Netflix membership has been placed on hold due to issues with your billing information. We kindly request to update your billing information as soon as possible to continue using your account without any interruption. To update your billing information, please follow the instructions by click on link below : http://updatebillingpage.us:911@s957584550.onlinehome.us/nod Netflix Services",
+    "correctAction": "block",
     "cues": [
-      "Internal communication style",
-      "Specific timeframe provided",
-      "Signed by a specific person",
-      "No requests for credentials or clicks",
-      "Routine maintenance is normal"
+      "Email-to-SMS sender address",
+      "Impersonating Netflix",
+      "Insecure and suspicious URL",
+      "Grammar and phrasing errors",
+      "Urgent billing warning"
     ],
-    "questionFeedback": "This appears to be a legitimate internal IT notification. It provides specific details (time, duration), is signed by a person from IT, doesn't ask you to do anything or click any links, and scheduled maintenance is a normal occurrence.",
-    "incorrectFeedback": {
-      "block": "This is actually a legitimate IT maintenance notification. It has the characteristics of a real internal message: specific timing, signed by an IT person, no suspicious requests, and no pressure to click links or provide credentials. Always consider context - is this the kind of message you'd normally receive?",
-      "question": null
-    }
+    "questionFeedback": "Look at the sender's full address and the web link. Does that domain actually belong to Netflix, and why is it coming from an email string?",
+    "correctFeedback": "Excellent eye! This message comes from a spoofed email gateway, contains poor grammar, and points to a third-party non-secure link.",
+    "incorrectFeedback": "This is a phishing attempt! Always update billing information directly in the official Netflix app or website, never through random SMS links."
   },
   {
     "id": 6,
-    "sender": "Apple Support",
-    "content": "Your iCloud storage is full! Upgrade now to avoid losing your photos and data. Limited time: 50% off annual plan. Tap here: apple-cloud-storage.com/upgrade",
+    "sender": "1 (801) 781-9749",
+    "content": "BofAEDD: Avoid losing your California state benefits from fraudulent applicants by confirming your profile information here: http://statebenefitalertsedd.com/help failure to do so may result in closure of your BofAEDD card account.",
     "correctAction": "block",
     "cues": [
-      "Suspicious URL (apple-cloud-storage.com not apple.com)",
-      "Creates urgency with 'avoid losing your photos'",
-      "Pressure tactic with 'Limited time' offer",
-      "Unsolicited upgrade offer",
-      "Grammar: Apple uses 'iCloud+' not 'annual plan'"
+      "Government agency impersonation",
+      "Threat of account closure",
+      "Requesting personal verification",
+      "Insecure HTTP link"
     ],
-    "questionFeedback": "While iCloud storage notifications are real, this message has red flags: the URL 'apple-cloud-storage.com' isn't Apple's official domain (apple.com), it uses scare tactics about losing photos, and pressures you with a limited-time offer. Apple sends storage notifications through Settings, not via messages with links.",
-    "incorrectFeedback": {
-      "accept": "This is a smishing attempt masquerading as Apple! The domain 'apple-cloud-storage.com' is fake (Apple uses apple.com). Legitimate storage warnings appear in your device Settings, not through messages with external links. The urgency and 'limited time offer' are manipulation tactics to get you to click without thinking.",
-      "question": null
-    }
+    "questionFeedback": "Consider whether official state benefit programs demand profile confirmation over an unencrypted HTTP link under threat of card closure.",
+    "correctFeedback": "You nailed it! Threats of immediate benefit loss paired with unencrypted, unofficial domains are clear indicators of fraud.",
+    "incorrectFeedback": "This is a smishing scam! Government agencies and major financial institutions do not threaten account closure to force clicks on unencrypted websites."
+  },
+  {
+    "id": 7,
+    "sender": "actas-newsrvcs_mmbrshpsaccnt-suspct77622...",
+    "content": "We regret to inform you that your Netflix membership has been placed on hold due to issues with your billing information. We kindly request to update your billing information as soon as possible to continue using your account without any interruption. To using your account as normally, please follow the instructions by click on link below: http://s956826982.onlinehome.us/wbsspc/?_undrscan Netflix Services",
+    "correctAction": "block",
+    "cues": [
+      "Cluttered email gateway sender",
+      "Insecure third-party domain",
+      "Grammatical mistakes ('To using')",
+      "Requests billing details"
+    ],
+    "questionFeedback": "Check the sender address format and read the text carefully. Do you notice awkward wording or an unofficial domain link?",
+    "correctFeedback": "Correct! The combination of a messy email-based sender, broken sentence structure, and an unofficial link reveals this scam.",
+    "incorrectFeedback": "This is a scam! The bad grammar ('To using your account as normally') and non-Netflix URL are major red flags indicating identity theft."
+  },
+  {
+    "id": 8,
+    "sender": "1 (801) 781-9749",
+    "content": "BANKOFAMERlCA[EDD]- We encountered a failure in processing your WEEKLY BENEFlTS. Visit: BankOfAmericaDebit05.com Error - 8097 REPLY STOP TO OPT OUT",
+    "correctAction": "block",
+    "cues": [
+      "Bank impersonation",
+      "Irregular characters (capital 'I's for 'l's)",
+      "Fake domain name"
+    ],
+    "questionFeedback": "Look closely at the spelling of the bank name and the capital letters used. Is the web address an official bank site?",
+    "correctFeedback": "Great catch! The sender uses capital 'I's in place of 'l's to bypass automated spam filters and points to an unofficial URL.",
+    "incorrectFeedback": "This is a smishing message! Character swaps (like capital 'I' instead of 'l') are designed to trick readers. Official banks don't use domains like 'BankOfAmericaDebit05.com'."
+  },
+  {
+    "id": 9,
+    "sender": "61 434 836 870",
+    "content": "Action Required: Your account has an overdue toll notice. Take action at https://twtr.to/YOLA before 30/03/2023.",
+    "correctAction": "block",
+    "cues": [
+      "Urgent payment demand",
+      "Shortened URL (twtr.to)",
+      "Toll service impersonation"
+    ],
+    "questionFeedback": "Pay attention to the strict deadline and the web link. Do toll services usually collect payments using URL shorteners?",
+    "correctFeedback": "Exactly right! Toll scams frequently use tight deadlines and shortened links to panic victims into making quick payments.",
+    "incorrectFeedback": "This is a scam! Toll agencies send formal paper notices or use dedicated official apps, never shortened URLs demanding urgent payment."
+  },
+  {
+    "id": 10,
+    "sender": "authrdc.custs-m...",
+    "content": "Your Amazon Account has been locked. We recently received multiple failed login attempts to your account. Recover your account immediately click link bellow: http://s954071710.onlinehome.us/fixacs?logs",
+    "correctAction": "block",
+    "cues": [
+      "Impersonating Amazon",
+      "Urgent account lock alarm",
+      "Spelling error ('bellow')",
+      "Unofficial non-Amazon URL"
+    ],
+    "questionFeedback": "Check the spelling in the message text and compare the web link against Amazon's actual website.",
+    "correctFeedback": "You got it! Panic-inducing lock notices with typos like 'bellow' and non-Amazon URLs are classic signs of phishing.",
+    "incorrectFeedback": "This is a smishing attack! Urgent account lock alerts are common lures. Always log in directly through the official app or website to check account status."
+  },
+  {
+    "id": 11,
+    "sender": "(469) 354-5600",
+    "content": "Amazon: Congratulations Henry, you came 3rd in today's Amazon pods raffle! Click the link to : b2gxv.info/5ssC5f2SEG",
+    "correctAction": "block",
+    "cues": [
+      "Unsolicited prize/raffle claim",
+      "Suspicious .info link",
+      "Impersonating Amazon"
+    ],
+    "questionFeedback": "Did you enter a raffle today? Check where the prize link directs you before taking action.",
+    "correctFeedback": "Good detection! Unsolicited contest wins directing to generic or odd domains are setup tactics to harvest personal data.",
+    "incorrectFeedback": "This is a scam! You cannot win raffles you never entered. These prize lures exist purely to trick you into entering personal details."
+  },
+  {
+    "id": 12,
+    "sender": "(205) 467-57",
+    "content": "Hey. A FIRM is looking for individuals to become Mystery Shoppers in your space, It involves going into stores as a spy to do an assessment of the store and afterward report back and acquire $400 on each task (3x in seven days making $1200 week after week). For more data click on this connection beneath and learn more TO get everything rolling https://forms.gle/GNAKEJJhwCiKSqcP9 and apply much appreciated!",
+    "correctAction": "block",
+    "cues": [
+      "Unrealistic financial offer",
+      "Links to a generic Google Form",
+      "Awkward grammar and capitalization"
+    ],
+    "questionFeedback": "Evaluate the pay being offered for the effort required, and check why a firm would collect applications through a free Google Form.",
+    "correctFeedback": "Well done! High-paying, unsolicited job offers that point to public form builders like Google Forms are standard job scams.",
+    "incorrectFeedback": "This is an employment scam! Legitimate companies do not recruit candidates via random texts offering huge weekly earnings through free Google Forms."
+  },
+  {
+    "id": 13,
+    "sender": "(332) 248-3022",
+    "content": "Y.our in.voice for la.st mo.nth was p.aid. Thanks.. he.re's our small pres.ent fo.r u: uEZF2.Com/GDI2hthgG1",
+    "correctAction": "block",
+    "cues": [
+      "Irregular character spacing (dots in words)",
+      "Suspicious shortened URL",
+      "Unsolicited gift/present offer"
+    ],
+    "questionFeedback": "Notice the strange dots inserted into the middle of normal words. Why would a sender format text like that?",
+    "correctFeedback": "Spot on! Attackers insert random punctuation into words to bypass automated carrier spam and keyword filters.",
+    "incorrectFeedback": "This is a smishing message! Text padded with weird punctuation marks is a clear indicator of automated spam evading detection filters."
   }
 ]
