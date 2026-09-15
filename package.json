@@ -1,8 +1,9 @@
 {
-  "name": "thesis",
-  "version": "1.0.0",
+  "name": "thesis-bz",
+  "version": "2.0.0",
   "scripts": {
-    "dev": "nodemon --watch server.js --watch . --exec 'npm start'"
+    "start": "node server.js",
+    "dev": "nodemon server.js"
   },
   "dependencies": {
     "cors": "^2.8.6",
