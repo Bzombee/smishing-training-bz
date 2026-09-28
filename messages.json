@@ -1,303 +1,297 @@
 [
-  {
-    "id": 1,
-    "sender": "Smishing Defense Training",
-    "content": "Welcome to Smishing Defense Training! This is a mobile-style, browser-based learning tool for cybersecurity awareness training. Users learn to identify smishing attempts through interactive message scenarios with immediate feedback.\r\n\r\n How to Play:\r\nRead each message carefully.\r\nChoose one of the three action options:\r\nAccept, Block, or Question.\r\n\r\nClick the corresponding button to make your selection. Receive immediate feedback on your choice. Continue playing until you have completed all the training messages. Track your progress and view your statistics on the menu.\r\n\r\n Good luck and stay vigilant to protect yourself from smishing attempts!",
-    "correctAction": "accept",
-    "cues": [
-      "Legitimate training welcome message",
-      "No suspicious links or requests",
-      "No urgency language or threats"
-    ],
-    "questionFeedback": "Take a look at who this is from and what it's asking you to do. Does it request any personal information, or push you to click a link quickly?",
-    "correctFeedback": "This is the legitimate welcome message for the Smishing Defense Training tool. It provides information about the tool and how to play, and doesn't contain any suspicious links or requests.",
-    "incorrectFeedback": "This is the legitimate welcome message for the Smishing Defense Training tool. It doesn't contain any suspicious links or requests, and doesn't use urgency language or threats. There's no need to block this message."
-  },
-  {
-    "id": 2,
-    "sender": "LinkedIn",
-    "content": "You have 1 new connection request nearby on LinkedIn! View the profile and respond to the invitation at https://linkedin.com/inbox.",
-    "correctAction": "accept",
-    "cues": [
-      "Official domain (linkedin.com)",
-      "Standard social network update",
-      "No threat language or credential phishing"
-    ],
-    "questionFeedback": "Verify the website URL provided in the message. Does it direct straight to LinkedIn's official site?",
-    "correctFeedback": "This is a legitimate social network notification. The link directs straight to the official platform (linkedin.com/inbox) where you can manage connections safely.",
-    "incorrectFeedback": "This is a safe notification. It directs users to the real domain (linkedin.com) rather than a third-party phishing site."
-  },
-  {
-    "id": 3,
-    "sender": "1 (801) 781-9749",
-    "content": "BofAEDD: Avoid losing your California state benefits from fraudulent applicants by confirming your profile information here: http://statebenefitalertsedd.com/help failure to do so may result in closure of your BofAEDD card account.",
-    "correctAction": "block",
-    "cues": [
-      "Government agency impersonation",
-      "Threat of account closure",
-      "Requesting personal verification",
-      "Insecure HTTP link"
-    ],
-    "questionFeedback": "Consider whether official state benefit programs demand profile confirmation over an unencrypted HTTP link under threat of card closure.",
-    "correctFeedback": "You nailed it! Threats of immediate benefit loss paired with unencrypted, unofficial domains are clear indicators of fraud.",
-    "incorrectFeedback": "This is a smishing scam! Government agencies and major financial institutions do not threaten account closure to force clicks on unencrypted websites."
-  },
-  {
-    "id": 4,
-    "sender": "(332) 248-3022",
-    "content": "Y.our in.voice for la.st mo.nth was p.aid. Thanks.. he.re's our small pres.ent fo.r u: uEZF2.Com/GDI2hthgG1",
-    "correctAction": "block",
-    "cues": [
-      "Irregular character spacing (dots in words)",
-      "Suspicious shortened URL",
-      "Unsolicited gift/present offer"
-    ],
-    "questionFeedback": "Notice the strange dots inserted into the middle of normal words. Why would a sender format text like that?",
-    "correctFeedback": "Spot on! Attackers insert random punctuation into words to bypass automated carrier spam and keyword filters.",
-    "incorrectFeedback": "This is a smishing message! Text padded with weird punctuation marks is a clear indicator of automated spam evading detection filters."
-  },
-  {
-    "id": 5,
-    "sender": "USPS",
-    "content": "USPS: Your package is held due to an incorrect delivery address. Please update your delivery preferences within 12 hours at https://usps.com/tools/track.",
-    "correctAction": "accept",
-    "cues": [
-      "Legitimate official government domain (usps.com)",
-      "Standard tracking tool directory",
-      "Official notification format"
-    ],
-    "questionFeedback": "Pay close attention to the web address. Is it using a suspicious third-party extension like .xyz or .top, or the genuine usps.com domain?",
-    "correctFeedback": "This is a legitimate notification routing to the official USPS website (usps.com/tools/track). Unlike delivery scams that use fake lookalike URLs, this points directly to the real postal service tracking portal.",
-    "incorrectFeedback": "This message is safe. While address scams are extremely common, this specific message uses the authentic usps.com domain name."
-  },
-  {
-    "id": 6,
-    "sender": "44 7300 517015",
-    "content": "The USPS package has arrived at the warehouse and cannot be delivered due to incomplete address information. Please confirm your address in the link. Ready to ship when changes are complete https:// https://uspostal.after-salescenter.xyz",
-    "correctAction": "block",
-    "cues": [
-      "Suspicious link (.xyz domain)",
+ {
+   "id": 1,
+   "sender": "Smishing Defense Training",
+   "content": "Welcome to Smishing Defense Training! Learn to identify smishing attempts through interactive message scenarios with immediate feedback.\n\nHow to Play:\nRead each message carefully.\nChoose one of the three action options:\nAccept, Block, or Question.\n\nClick the corresponding button to make your selection. Receive immediate feedback on your choice. Continue playing until you have completed all the training messages. Track your progress and view your statistics on the menu.\n\n Good luck and stay vigilant to protect yourself from smishing attempts!",
+   "correctAction": "accept",
+   "cues": [
+      "Standard service notification",
+      "No suspicious links or requests"
+   ],
+   "questionFeedback": "Take a look at who this is from and what it asks you to do. Does it request personal information or push you to click a link quickly?",
+   "correctFeedback": "This is the official welcome message for the training tool. It provides simple instructions without requesting sensitive details.",
+   "incorrectFeedback": "This welcome message is completely safe. It contains instructions for using the tool and does not request personal information or actions."
+},
+ {
+   "id": 2,
+   "sender": "48369",
+   "content": "You have 1 new connection request nearby on LinkedIn! View the profile and respond to the invitation at https://linkedin.com/inbox.",
+   "correctAction": "accept",
+   "cues": [
+      "Official domain",
+      "Standard service notification",
+      "No suspicious links or requests"
+   ],
+   "questionFeedback": "Does the web address lead directly to the official platform website?",
+   "correctFeedback": "This notification links directly to the official domain where connection requests are safely managed.",
+   "incorrectFeedback": "This notification is safe. The link points directly to linkedin.com rather than a third-party phishing site."
+},
+ {
+   "id": 3,
+   "sender": "(801) 781-9749",
+   "content": "BofA: Avoid losing your Federal benefits from fraudulent applicants by confirming your profile information here: http://statebenefitalertsedd.com/help failure to do so may result in closure of your BofA account.",
+   "correctAction": "block",
+   "cues": [
+      "Urgent or alarming language",
       "Requesting personal info",
-      "Urgent delivery threat"
-    ],
-    "questionFeedback": "Check the web address carefully and think about whether postal services usually ask for address updates through random links.",
-    "correctFeedback": "Good catch! This is a classic delivery scam using an obscure .xyz domain to steal personal address information.",
-    "incorrectFeedback": "This is a smishing attempt! Never click external links to confirm addresses. Official postal services use official domains, not obscure sites like .xyz."
-  },
-  {
-    "id": 7,
-    "sender": "Domino's Pizza",
-    "content": "Hello! This is Brian, Domino's CEO with Domino's on University City Blvd in Charlotte. You are in our database from having ordered from our store before. We are celebrating Labor Day this weekend with a free medium two-topping pizza. Download the app and order now with code ZY7833 to enjoy.",
-    "correctAction": "accept",
-    "cues": [
-      "Local store contextual marketing",
-      "Promotional app code offer",
-      "No link included",
-      "Refers to official app store download"
-    ],
-    "questionFeedback": "Examine what the message asks you to do. Does it push you to click a dangerous link or direct you to use the official app store?",
-    "correctFeedback": "This is a legitimate local promotional message. Franchise leaders or managers often send localized marketing texts to past customers, and this message safely prompts app usage with a promo code rather than a suspicious link.",
-    "incorrectFeedback": "This is actually a safe marketing message. Even though local franchisee marketing can sound casual, it does not contain malicious links and instructs you to use the official mobile app."
-  },
-  {
-    "id": 8,
-    "sender": "authrdc.custs-m...",
-    "content": "Your Amazon Account has been locked. We recently received multiple failed login attempts to your account. Recover your account immediately click link bellow: http://s954071710.onlinehome.us/fixacs?logs",
-    "correctAction": "block",
-    "cues": [
-      "Impersonating Amazon",
-      "Urgent account lock alarm",
-      "Spelling error ('bellow')",
-      "Unofficial non-Amazon URL"
-    ],
-    "questionFeedback": "Check the spelling in the message text and compare the web link against Amazon's actual website.",
-    "correctFeedback": "You got it! Panic-inducing lock notices with typos like 'bellow' and non-Amazon URLs are classic signs of phishing.",
-    "incorrectFeedback": "This is a smishing attack! Urgent account lock alerts are common lures. Always log in directly through the official app or website to check account status."
-  },
-  {
-    "id": 9,
-    "sender": "19144464726",
-    "content": "citii bank: Please visit here and complete your debit pin again: https://bit.ly/35Xs2rW5",
-    "correctAction": "block",
-    "cues": [
-      "Impersonating a bank",
-      "Requesting sensitive PIN info",
-      "Shortened URL (bit.ly)",
-      "Misspelled bank name ('citii')"
-    ],
-    "questionFeedback": "Examine the spelling of the bank name, the type of information requested, and where the link leads.",
-    "correctFeedback": "Spot on! Banks will never ask for your debit PIN over a text message, especially using a shortened link and misspelled branding.",
-    "incorrectFeedback": "This is a dangerous scam! Sharing sensitive credentials like your debit PIN via text links compromises your bank account immediately."
-  },
-  {
-    "id": 10,
-    "sender": "CVS Carepass",
-    "content": "CVS Carepass: Thank you for shopping with us! Share your feedback in our official feedback survey at https://cvs.com/survey for a chance to earn ExtraBucks Rewards.",
-    "correctAction": "accept",
-    "cues": [
-      "Legitimate official domain (cvs.com)",
-      "Standard post-purchase survey request",
-      "No urgent threats or personal data demands"
-    ],
-    "questionFeedback": "Check the domain carefully and evaluate the request. Is it asking for sensitive information under pressure, or providing an official survey link?",
-    "correctFeedback": "This is a legitimate transactional survey message. It uses the official CVS website domain (cvs.com), does not ask for personal details, and uses standard, non-urgent customer feedback language.",
-    "incorrectFeedback": "This is actually a safe message. It uses the valid CVS domain name, contains no high-pressure tactics, and asks for general feedback rather than sensitive information."
-  },
-  {
-    "id": 11,
-    "sender": "QuickBooks",
-    "content": "Your invoice for last month has been paid. Thank you for your business! You can download your official receipt at https://quickbooks.intuit.com/pay.",
-    "correctAction": "accept",
-    "cues": [
-      "Legitimate subdomain (intuit.com)",
-      "Standard business receipt message",
-      "Authentic corporate domain"
-    ],
-    "questionFeedback": "Check the full web link structure. Does it end in the authentic parent company domain (intuit.com)?",
-    "correctFeedback": "This is a genuine payment receipt notification from QuickBooks. Intuit is the parent company of QuickBooks, and intuit.com is their official, secure domain.",
-    "incorrectFeedback": "This message is legitimate. QuickBooks is owned by Intuit, making quickbooks.intuit.com an official and safe domain for payment processing."
-  },
-  {
-    "id": 12,
-    "sender": "61 434 836 870",
-    "content": "Action Required: Your account has an overdue toll notice. Take action at https://twtr.to/YOLA before 30/03/2023.",
-    "correctAction": "block",
-    "cues": [
-      "Urgent payment demand",
-      "Shortened URL (twtr.to)",
-      "Toll service impersonation"
-    ],
-    "questionFeedback": "Pay attention to the strict deadline and the web link. Do toll services usually collect payments using URL shorteners?",
-    "correctFeedback": "Exactly right! Toll scams frequently use tight deadlines and shortened links to panic victims into making quick payments.",
-    "incorrectFeedback": "This is a scam! Toll agencies send formal paper notices or use dedicated official apps, never shortened URLs demanding urgent payment."
-  },
-  {
-    "id": 13,
-    "sender": "actas-newsrvcs_mmbrshpsaccnt-suspct77622...",
-    "content": "We regret to inform you that your Netflix membership has been placed on hold due to issues with your billing information. We kindly request to update your billing information as soon as possible to continue using your account without any interruption. To using your account as normally, please follow the instructions by click on link below: http://s956826982.onlinehome.us/wbsspc/?_undrscan Netflix Services",
-    "correctAction": "block",
-    "cues": [
-      "Cluttered email gateway sender",
-      "Insecure third-party domain",
-      "Grammatical mistakes ('To using')",
-      "Requests billing details"
-    ],
-    "questionFeedback": "Check the sender address format and read the text carefully. Do you notice awkward wording or an unofficial domain link?",
-    "correctFeedback": "Correct! The combination of a messy email-based sender, broken sentence structure, and an unofficial link reveals this scam.",
-    "incorrectFeedback": "This is a scam! The bad grammar ('To using your account as normally') and non-Netflix URL are major red flags indicating identity theft."
-  },
-  {
-    "id": 14,
-    "sender": "(469) 354-5600",
-    "content": "Amazon: Congratulations Henry, you came 3rd in today's Amazon pods raffle! Click the link to : b2gxv.info/5ssC5f2SEG",
-    "correctAction": "block",
-    "cues": [
-      "Unsolicited prize/raffle claim",
-      "Suspicious .info link",
-      "Impersonating Amazon"
-    ],
-    "questionFeedback": "Did you enter a raffle today? Check where the prize link directs you before taking action.",
-    "correctFeedback": "Good detection! Unsolicited contest wins directing to generic or odd domains are setup tactics to harvest personal data.",
-    "incorrectFeedback": "This is a scam! You cannot win raffles you never entered. These prize lures exist purely to trick you into entering personal details."
-  },
-  {
-    "id": 15,
-    "sender": "Zillow",
-    "content": "New home alert: A property matching your search parameters has been listed in your area. View property photos and listing details at https://zillow.com.",
-    "correctAction": "accept",
-    "cues": [
-      "Legitimate domain (zillow.com)",
-      "Expected subscription alert",
-      "No urgency or personal data request"
-    ],
-    "questionFeedback": "Consider whether you have saved home searches and verify if the web address leads directly to the official real estate platform.",
-    "correctFeedback": "This is a legitimate property alert. It uses the clean, official domain (zillow.com) and informs you of updates based on saved user preferences.",
-    "incorrectFeedback": "This message is safe to accept. It points directly to zillow.com without suspicious redirects or manipulative pressure."
-  },
-  {
-    "id": 16,
-    "sender": "flx.custaccnts-restrtourmmbrship-connectedd...43",
-    "content": "We regret to inform you that your Netflix membership has been placed on hold due to issues with your billing information. We kindly request to update your billing information as soon as possible to continue using your account without any interruption. To update your billing information, please follow the instructions by click on link below : http://updatebillingpage.us:911@s957584550.onlinehome.us/nod Netflix Services",
-    "correctAction": "block",
-    "cues": [
-      "Email-to-SMS sender address",
-      "Impersonating Netflix",
-      "Insecure and suspicious URL",
-      "Grammar and phrasing errors",
-      "Urgent billing warning"
-    ],
-    "questionFeedback": "Look at the sender's full address and the web link. Does that domain actually belong to Netflix, and why is it coming from an email string?",
-    "correctFeedback": "Excellent eye! This message comes from a spoofed email gateway, contains poor grammar, and points to a third-party non-secure link.",
-    "incorrectFeedback": "This is a phishing attempt! Always update billing information directly in the official Netflix app or website, never through random SMS links."
-  },
-  {
-    "id": 17,
-    "sender": "(714) 767-2601",
-    "content": "hey Michael, how are you doing man? Check this controversial video out before it gets banned. Guess who this is (-: ju11n.xyz/hXwQ9T2DpP 13:10",
-    "correctAction": "block",
-    "cues": [
-      "Artificial urgency ('before it gets banned')",
-      "Shortened/suspicious URL",
-      "Impersonation/Unknown sender"
-    ],
-    "questionFeedback": "Look at the tone of the message, the unknown contact number, and the shortened web link. Does it try to make you curious or rushed?",
-    "correctFeedback": "Great job spoting this! The message uses social engineering, artificial urgency, and a suspicious link to trick you into visiting a malicious site.",
-    "incorrectFeedback": "This is a smishing message! Unfamiliar senders linking to controversial videos via shortened or unknown URLs are high-risk lures."
-  },
-  {
-    "id": 18,
-    "sender": "Navy Federal",
-    "content": "Navy Federal: A withdrawal of $870 occurred at ATMSW-2. If you did not authorize this transaction, please secure your card immediately at https://navyfederal.org/dispute.",
-    "correctAction": "accept",
-    "cues": [
-      "Official financial domain (.org)",
-      "Standard fraud alert notice",
-      "Directs to legitimate security page"
-    ],
-    "questionFeedback": "Look closely at the web address. Does it point directly to the official domain of Navy Federal Credit Union?",
-    "correctFeedback": "This is a valid fraud alert message from Navy Federal Credit Union. The URL matches the genuine non-profit domain (navyfederal.org) and alerts you to potential account activity without requesting direct credentials over SMS.",
-    "incorrectFeedback": "This is a legitimate alert. The URL leads directly to Navy Federal's real web domain (navyfederal.org). If you ever doubt a real alert, log into your banking app independently rather than blocking safe notifications."
-  },
-  {
-    "id": 19,
-    "sender": "(205) 467-57",
-    "content": "Hey. A FIRM is looking for individuals to become Mystery Shoppers in your space, It involves going into stores as a spy to do an assessment of the store and afterward report back and acquire $400 on each task (3x in seven days making $1200 week after week). For more data click on this connection beneath and learn more TO get everything rolling https://forms.gle/GNAKEJJhwCiKSqcP9 and apply much appreciated!",
-    "correctAction": "block",
-    "cues": [
-      "Unrealistic financial offer",
-      "Links to a generic Google Form",
-      "Awkward grammar and capitalization"
-    ],
-    "questionFeedback": "Evaluate the pay being offered for the effort required, and check why a firm would collect applications through a free Google Form.",
-    "correctFeedback": "Well done! High-paying, unsolicited job offers that point to public form builders like Google Forms are standard job scams.",
-    "incorrectFeedback": "This is an employment scam! Legitimate companies do not recruit candidates via random texts offering huge weekly earnings through free Google Forms."
-  },
-  {
-    "id": 20,
-    "sender": "Novant Family Medicine",
-    "content": "Novant Family Medicine: Reminder: You have an appointment Thursday, Sept. 17 at 3:20 PM. Reply YES to confirm or NO to cancel.",
-    "correctAction": "accept",
-    "cues": [
-      "Standard interactive SMS format",
-      "No links attached",
-      "Routine medical reminder structure"
-    ],
-    "questionFeedback": "Look at the actions requested. Does it push you to click an unknown external link or simply ask for a standard SMS response?",
-    "correctFeedback": "This is a legitimate healthcare appointment reminder. It contains specific appointment details and uses standard interactive SMS commands (YES/NO) without requiring link clicks or sensitive personal information.",
-    "incorrectFeedback": "This is a safe automated message. Standard appointment reminders asking for YES/NO replies without links are routine communications from healthcare providers."
-  },
-  {
-    "id": 21,
-    "sender": "1 (801) 781-9749",
-    "content": "BANKOFAMERlCA[EDD]- We encountered a failure in processing your WEEKLY BENEFlTS. Visit: BankOfAmericaDebit05.com Error - 8097 REPLY STOP TO OPT OUT",
-    "correctAction": "block",
-    "cues": [
-      "Bank impersonation",
-      "Irregular characters (capital 'I's for 'l's)",
-      "Fake domain name"
-    ],
-    "questionFeedback": "Look closely at the spelling of the bank name and the capital letters used. Is the web address an official bank site?",
-    "correctFeedback": "Great catch! The sender uses capital 'I's in place of 'l's to bypass automated spam filters and points to an unofficial URL.",
-    "incorrectFeedback": "This is a smishing message! Character swaps (like capital 'I' instead of 'l') are designed to trick readers. Official banks don't use domains like 'BankOfAmericaDebit05.com'."
-  }
+      "Authority impersonation",
+      "Suspicious link"
+   ],
+   "questionFeedback": "Does this seem like a request that this bank would make? Does the link seem official?",
+   "correctFeedback": "Threats of immediate benefit loss paired with unencrypted domains indicate fraud.",
+   "incorrectFeedback": "Financial institutions do not threaten account closure to force users onto unencrypted websites. Never submit personal details through unknown text links."
+},
+ {
+   "id": 4,
+   "sender": "(332) 248-3022",
+   "content": "Y.our in.voice for la.st mo.nth was p.aid. Thanks.. he.re's our small pres.ent fo.r u: uEZF2.Com/GDI2hthgG1",
+   "correctAction": "block",
+   "cues": [
+      "Irregular characters",
+      "Suspicious link",
+      "Urgent or alarming language"
+   ],
+   "questionFeedback": "Are there strange or unusually placed characters in this message?",
+   "correctFeedback": "Random punctuation inserted into words is used to bypass automated carrier spam filters.",
+   "incorrectFeedback": "Text padded with strange punctuation marks indicates automated spam attempting to evade detection filters. Avoid interacting with these offers."
+},
+ {
+   "id": 5,
+   "sender": "28777",
+   "content": "USPS: Your package is held due to an incorrect delivery address. Please update your delivery preferences within 12 hours at https://usps.com/tools/track.",
+   "correctAction": "accept",
+   "cues": [
+      "Official domain",
+      "Standard service notification",
+      "No suspicious links or requests"
+   ],
+   "questionFeedback": "Is the web address using the official postal domain or a suspicious URL extension?",
+   "correctFeedback": "This notification routes directly to the official tracking directory.",
+   "incorrectFeedback": "This message is safe because it points directly to usps.com. Fake delivery texts typically use lookalike domain names to steal credentials."
+},
+ {
+   "id": 6,
+   "sender": "36646",
+   "content": "Hello! This is Brian, store manager with Domino's on University City Blvd in Charlotte. You are in our database from having ordered from our store before. We are celebrating Labor Day this weekend with a free medium two-topping pizza. Download the app and order now with code ZY7833 to enjoy.",
+   "correctAction": "accept",
+   "cues": [
+      "Standard service notification",
+      "No suspicious links or requests"
+   ],
+   "questionFeedback": "Does the message push you to click a a suspicious link or provide information?",
+   "correctFeedback": "Local franchise managers often send promotional text offers that safely prompt app usage using a coupon code.",
+   "incorrectFeedback": "This marketing message is safe. Even though it sounds informal, it contains no links and instructs you to download the official mobile app."
+},
+ {
+   "id": 7,
+   "sender": "support-auth-check-id954@onlinehome-services.com",
+   "content": "Your Amazon Account has been locked. We recently received multiple failed login attempts to your account. Recover your account immediately click link bellow: http://s954071710.onlinehome.us/fixacs?logs",
+   "correctAction": "block",
+   "cues": [
+      "Email-to-SMS sender",
+      "Urgent or alarming language",
+      "Authority impersonation",
+      "Grammar or spelling errors",
+      "Suspicious link"
+   ],
+   "questionFeedback": "Check the spelling in the text and compare the web link against the actual company website.",
+   "correctFeedback": "Account lock warnings with misspelled words and non-official web addresses are common phishing indicators.",
+   "incorrectFeedback": "This is a scam attempt. Account lock alerts are common lures designed to cause panic. Always check account status directly in the official app or website."
+},
+ {
+   "id": 8,
+   "sender": "(914) 446-4726",
+   "content": "citii bank: Suspicious transaction detected. Reply YES if you authorized $480.00 at Target. If NO, reply with your 4-digit debit PIN to block transaction.",
+   "correctAction": "block",
+   "cues": [
+      "Requesting personal info",
+      "Authority impersonation",
+      "Grammar or spelling errors"
+   ],
+   "questionFeedback": "Is the message asking for sensitive information?",
+   "correctFeedback": "Banks never ask for sensitive credentials like debit PINs over text message replies.",
+   "incorrectFeedback": "This is a dangerous scam. Banks will never prompt you to text your PIN, password, or security codes to block a charge. Contact your bank directly."
+},
+ {
+   "id": 9,
+   "sender": "+44 7300 517015",
+   "content": "USPS: Package delivery failed due to incomplete address details. Reply with your full home address and zip code to reschedule delivery, or call 1-800-555-0192.",
+   "correctAction": "block",
+   "cues": [
+      "Requesting personal info",
+      "Authority impersonation",
+      "Urgent or alarming language",
+      "Sender is Non-USA Phone Number"
+   ],
+   "questionFeedback": "Is the message asking directly for personal information?",
+   "correctFeedback": "Postal carriers do not request full home addresses via text message or require telephone updates.",
+   "incorrectFeedback": "This is a scam attempt. Postal services provide official tracking numbers rather than asking for sensitive personal addresses or callbacks over SMS."
+},
+ {
+   "id": 10,
+   "sender": "28727",
+   "content": "CVS Pharmacy: Thank you for visiting today! Reply with a rating from 1 to 5 to rate your store experience and receive ExtraBucks Rewards.",
+   "correctAction": "accept",
+   "cues": [
+      "Standard service notification",
+      "No suspicious links or requests"
+   ],
+   "questionFeedback": "Does this message request sensitive personal details or force you to click external links?",
+   "correctFeedback": "This is a standard customer feedback request that collects ratings without external links or sensitive data.",
+   "incorrectFeedback": "This message is safe to accept. Simple numeric survey replies do not expose personal or financial credentials."
+},
+ {
+   "id": 11,
+   "sender": "20807",
+   "content": "Your invoice for last month has been paid. Thank you for your business! You can download your official receipt at https://quickbooks.intuit.com/pay.",
+   "correctAction": "accept",
+   "cues": [
+      "Official domain",
+      "Standard service notification",
+      "No suspicious links or requests"
+   ],
+   "questionFeedback": "Does the web link end in the authentic corporate domain?",
+   "correctFeedback": "This is a genuine payment receipt notification linking directly to the corporate payment website.",
+   "incorrectFeedback": "This message is legitimate. The web address belongs to the parent company, making it a safe link for payment receipts."
+},
+ {
+   "id": 12,
+   "sender": "(614) 348-3687",
+   "content": "Action Required: Your account has an overdue toll notice. Take action at https://twtr.to/YOLA before 03/30/2027.",
+   "correctAction": "block",
+   "cues": [
+      "Urgent or alarming language",
+      "Authority impersonation",
+      "Suspicious link"
+   ],
+   "questionFeedback": "Does the message contain a government website link? Is urgent language being used?",
+   "correctFeedback": "Toll scams frequently use tight deadlines and shortened web links to pressure quick payments.",
+   "incorrectFeedback": "This is a fraudulent notice. Official toll agencies send formal paper bills or use dedicated mobile apps rather than shortened web links demanding immediate payment."
+},
+ {
+   "id": 13,
+   "sender": "actas-newsrvcs_mmbrshpsaccnt-suspct77622@onlinehome-services.com",
+   "content": "We regret to inform you that your Netflix membership has been placed on hold due to issues with your billing information. We kindly request to update your billing information as soon as possible to continue using your account without any interruption. To using your account as normally, please follow the instructions by click on link below: http://s956826982.onlinehome.us/wbsspc/?_undrscan Netflix Services",
+   "correctAction": "block",
+   "cues": [
+      "Email-to-SMS sender",
+      "Authority impersonation",
+      "Grammar or spelling errors",
+      "Suspicious link"
+   ],
+   "questionFeedback": "Do you notice awkward wording or an unofficial domain in the web address?",
+   "correctFeedback": "A message sent through an email string with broken sentence structure and a third-party link indicates fraud.",
+   "incorrectFeedback": "This is a phishing scam. The poor grammar and non-official web address indicate an attempt to steal billing information."
+},
+ {
+   "id": 14,
+   "sender": "(469) 354-5600",
+   "content": "Amazon Alert: Unrecognized order #8841 for $949.99 placed. Call support at 1-888-555-0143 immediately to cancel.",
+   "correctAction": "block",
+   "cues": [
+      "Urgent or alarming language",
+      "Authority impersonation",
+      "Requesting personal info"
+   ],
+   "questionFeedback": "Is calling a phone number provided in a text message the safest way to verify order activity?",
+   "correctFeedback": "Fake order alerts use phone numbers to trick callers into revealing personal account details.",
+   "incorrectFeedback": "This is a callback scam. To check recent purchases, log into your official account rather than calling phone numbers listed in unexpected texts."
+},
+ {
+   "id": 15,
+   "sender": "94556",
+   "content": "New home alert: A property matching your search parameters has been listed in your area. View property photos and listing details at https://zillow.com.",
+   "correctAction": "accept",
+   "cues": [
+      "Official domain",
+      "Standard service notification",
+      "No suspicious links or requests"
+   ],
+   "questionFeedback": "Does the web address lead directly to the official real estate platform?",
+   "correctFeedback": "This is a legitimate property alert pointing directly to the official website based on user preferences.",
+   "incorrectFeedback": "This message is safe to accept. It links directly to the official domain without suspicious redirects or pressure tactics."
+},
+ {
+   "id": 16,
+   "sender": "flx.custaccnts-restrtourmmbrship-connectedd43@onlinehome-services.com",
+   "content": "It is offically fall and pumpkin spiace is back! As a treat, we've partnered wth your favorite local coffee shops to offer you a FREE beverage of your choice! Click the link to see the list of participating coffee shops and claim your voucher by the end of the week: https://bit.ly/2QglpGx\nThis offer is valid for the first 500 participants, so hurry! Enjoy your free cup of energy!",
+   "correctAction": "block",
+   "cues": [
+      "Email-to-SMS sender",
+      "Grammar or spelling errors",
+      "Suspicious link",
+      "Urgent or alarming language"
+   ],
+   "questionFeedback": "Does a local coffee promotion usually come from an email-to-SMS gateway with a shortened link and typos?",
+   "correctFeedback": "This message uses a spoofed email address, misspelled words, and a shortened URL to trick you into claiming a fake promotion.",
+   "incorrectFeedback": "This is a phishing attempt. Free gift offers from email-to-SMS addresses using shortened web links are designed to steal your information."
+},
+ {
+   "id": 17,
+   "sender": "(714) 767-2601",
+   "content": "hey, how you doing man? Check this controversial video out before it gets banned. Guess who this is (-: ju11n.xyz/hXwQ9T2DpP 13:10",
+   "correctAction": "block",
+   "cues": [
+      "Urgent or alarming language",
+      "Suspicious link"
+   ],
+   "questionFeedback": "Does the unknown sender use artificial urgency and shortened web links to make you curious?",
+   "correctFeedback": "Unrecognized senders linking to controversial content via shortened URLs are high-risk lures.",
+   "incorrectFeedback": "This is a scam message. Artificial urgency paired with shortened links from unknown numbers is designed to install malware or compromise credentials."
+},
+ {
+   "id": 18,
+   "sender": "22888",
+   "content": "Navy Federal: A withdrawal of $870 occurred at ATMSW-2. If you did not authorize this transaction, please secure your card immediately at https://navyfederal.org/dispute.",
+   "correctAction": "accept",
+   "cues": [
+      "Official domain",
+      "Standard service notification",
+      "No suspicious links or requests"
+   ],
+   "questionFeedback": "Does the web address point directly to the official credit union domain?",
+   "correctFeedback": "This fraud alert links directly to the official organization domain without requesting credentials over SMS.",
+   "incorrectFeedback": "This is a legitimate alert. The link leads directly to the official credit union web address. You can also verify alerts directly in your banking app."
+},
+ {
+   "id": 19,
+   "sender": "(205) 467-5700",
+   "content": "Hey. We are looking for individuals to become Mystery Shoppers in your space, It involves going into stores as a spy to do an assessment of the store and afterward report back and acquire $400 on each task (3x in seven days making $1200 week after week). For more data click on this connection beneath and learn more TO get everything rolling https://forms.gle/GNAKEJJhwCiKSqcP9 and apply much appreciated!",
+   "correctAction": "block",
+   "cues": [
+      "Urgent or alarming language",
+      "Grammar or spelling errors",
+      "Suspicious link"
+   ],
+   "questionFeedback": "Is this how a legitimate company would collect job applications?",
+   "correctFeedback": "Unsolicited high-paying job offers directing to free public form builders are standard recruitment scams.",
+   "incorrectFeedback": "This is an employment scam. Legitimate businesses do not recruit workers via random text messages promising large weekly pay through public web forms."
+},
+ {
+   "id": 20,
+   "sender": "62826",
+   "content": "Novant Family Medicine: Reminder: You have an appointment Thursday, Sept. 17 at 3:20 PM. Reply YES to confirm or NO to cancel.",
+   "correctAction": "accept",
+   "cues": [
+      "Standard service notification",
+      "No suspicious links or requests"
+   ],
+   "questionFeedback": "Does the message request link clicks or simply ask for a standard SMS response?",
+   "correctFeedback": "This appointment reminder uses standard interactive text commands without requesting links or personal data.",
+   "incorrectFeedback": "This is a safe automated message. Routine appointment reminders asking for simple text replies are standard healthcare communications."
+},
+ {
+   "id": 21,
+   "sender": "(801) 781-9749",
+   "content": "BANKOFAMERlCA- We encountered a failure in processing your WEEKLY BENEFlTS. Visit: BankOfAmericaDebit05.com Error - 8097 REPLY STOP TO OPT OUT",
+   "correctAction": "block",
+   "cues": [
+      "Authority impersonation",
+      "Irregular characters",
+      "Suspicious link"
+   ],
+   "questionFeedback": "Is the web address an official bank site, or are characters altered in the text?",
+   "correctFeedback": "Substitutions like capital letters in bank names are used to bypass spam filters and point to lookalike domains.",
+   "incorrectFeedback": "This is a fraudulent text. Character tricks are designed to evade carrier filters, and the web address is a fake domain."
+}
 ]
