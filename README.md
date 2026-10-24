@@ -28,11 +28,15 @@ thesis/
 
 ### 1. Install Node.js
 
-Make sure you have Node.js installed (v14 or higher):
+This project requires Node.js **24.22.1 or higher** (below version 25). Check what you have installed:
 ```bash
 node --version
 npm --version
 ```
+
+Download from: https://nodejs.org/
+
+The required version is also declared in `package.json` (`engines`) and `.node-version`, which is how Render knows which version to use when deploying.
 
 Download from: https://nodejs.org/
 
