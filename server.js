@@ -267,6 +267,8 @@ app.get('/api/export', async (req, res) => {
 
 // Start server
 async function startServer() {
+  console.log("Current Node.js version:", process.version); 
+  console.log("Clean version string:", process.versions.node);
   await initializeSchema();
   app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
