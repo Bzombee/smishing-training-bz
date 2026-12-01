@@ -1,241 +1,189 @@
-# Smishing Defense Training Tool
+# 📱 Smishing Defense Training Tool
 
-A mobile-style, browser-based learning tool for cybersecurity awareness training. Users learn to identify smishing attempts through interactive message scenarios with immediate feedback.
+A mobile-style, browser-based learning tool for cybersecurity awareness training. Users learn to spot "smishing" (SMS phishing) scams through interactive text message scenarios with immediate feedback.
 
-## Features
+---
 
-- **Realistic Mobile Interface** - Mimics smartphone messaging apps
-- **Three Action Options** - Accept, Block, or Question each message
-- **Progress Tracking** - Local and server-side statistics
-- **Multi-User Support** - Centralized statistics for all users, backed by a persistent PostgreSQL database
+## 🎯 What This Tool Does (Overview & Capabilities)
 
-## Project Structure
+The **Smishing Defense Training Tool** is an interactive web application designed to help students, employees, or research participants learn how to recognize fraudulent text messages (SMS phishing, or "smishing") before falling for them in the real world.
+
+### Key Capabilities:
+* **Realistic Smartphone Simulation:** Presents scenarios inside a familiar mobile messaging interface rather than a boring multiple-choice quiz.
+* **Active Decision-Making (Accept, Block, Question):** 
+  * **Accept:** The user believes the text is safe and legitimate.
+  * **Block:** The user flags the text as a scam.
+  * **Question:** Acts as a built-in "hint" button—it highlights red flags to look out for without giving away the final answer.
+* **Instant Educational Feedback:** Immediately explains *why* a message was safe or dangerous after every choice, breaking down specific warning signs (cues) like suspicious links or artificial urgency.
+* **Dual-Mode Practice:** Users can either play through all scenarios sequentially (`index.html`) or pick and choose specific messages from a central dashboard (`menu.html`) to review past mistakes.
+* **Automated Research & Classroom Analytics:** Silently logs every decision and button click to a central PostgreSQL database, allowing instructors or researchers to measure accuracy rates and user behavior without requiring participants to create accounts or passwords.
+
+---
+
+## 🛠️ What You Will Need (Tools & Accounts)
+
+Before you start, you will need a few free tools and accounts depending on whether you want to **edit/test the app on your computer** or **publish it online** for others to use.
+
+### Required for Everyone:
+* **[GitHub Account](https://github.com/):** Where this code lives. You will need an account to copy ("fork") this project and connect it to hosting services.
+* **[Node.js (Version 24.22.1 or higher, below v25)](https://nodejs.org/):** The engine that runs the backend server on your computer. *(Download the version labeled **24.x**).*
+
+### Required for Editing & Local Testing:
+* **[VS Code (Visual Studio Code)](https://code.visualstudio.com/):** A free code editor used to view and change the text message scenarios, colors, or code.
+* **[Git](https://git-scm.com/downloads):** A tool that lets you download this code from GitHub onto your computer.
+
+### Required for Hosting Online & Viewing Student Data:
+* **[Render Account](https://render.com/):** A free cloud hosting platform that puts your website online and hosts your database so student scores are saved. *Would recommend logging in with GitHub*.
+* **[pgAdmin](https://www.pgadmin.org/download/):** A free visual dashboard tool that lets you look inside your database, view student scores, and export results to Excel/CSV.
+
+---
+
+## 📂 How This Project is Organized
+
+If you open this project in **VS Code**, you will see these files. Here is what they do in plain English:
+
+```text
+smishing-training-bz/
+├── index.html          # The main phone-screen training page
+├── menu.html           # The home screen where users pick which message to try
+├── styles.css          # Controls colors, fonts, and layout for the main screen
+├── menu-styles.css     # Controls colors, fonts, and layout for the menu screen
+├── script.js           # Handles button clicks (Accept/Block/Question) and scoring
+├── menu-script.js      # Handles loading the menu and showing user progress
+├── messages.json       # 📝 EDIT THIS FILE to add or change text message scenarios!
+├── server.js           # The backend server that connects the website to the database
+└── package.json        # A list of helper tools (packages) this app needs to run
 
 ```
-thesis/
-├── index.html              # Main training interface
-├── menu.html                # Message selection menu
-├── styles.css                # Main interface styles
-├── menu-styles.css           # Menu interface styles
-├── script.js                  # Main training logic
-├── menu-script.js             # Menu logic
-├── messages.json              # Training message scenarios
-├── server.js                  # Node.js Express server (PostgreSQL-backed)
-└── package.json                # Node.js dependencies
-```
 
-## Setup Instructions
+---
 
-### 1. Install Node.js
+## 🚀 Option A: Putting the App Online (Recommended First Step)
 
-This project requires Node.js **24.22.1 or higher** (below version 25). Check what you have installed:
+The easiest way to get this running without installing a database on your own computer is to host both the website and the database for free on **Render**.
+
+### Step 1: Copy this repository to your GitHub
+
+1. Log into GitHub.
+2. Click the **Fork** button at the top right of this repository page to create your own editable copy.
+
+### Step 2: Create a Free Database on Render
+
+This app needs a PostgreSQL database to remember user scores.
+
+1. Log into [Render](https://render.com/).
+2. Click **New +** (top right) and select **PostgreSQL**.
+3. Give it a name (e.g., `smishing-db`), select the **Free** tier, and click **Create Database**.
+4. Wait a minute for it to finish setting up. Once it says "Available", scroll down to **Connections** and copy two things into a temporary notepad:
+* **Internal Database URL:** You will give this to your website in Step 3.
+* **External Database URL / Host / Password:** You will use this later in **pgAdmin** to view your data.
+
+
+
+### Step 3: Put the Website Online
+
+1. On Render, click **New +** and select **Web Service**.
+2. Connect your GitHub account and select your forked `smishing-training-bz` repository.
+3. Fill in the settings:
+* **Build Command:** `npm install`
+* **Start Command:** `npm start`
+* **Instance Type:** Free
+
+
+4. Scroll down to **Environment Variables** and click **Add Environment Variable**. Add these two:
+* **Key:** `DATABASE_URL` | **Value:** *(Paste the **Internal Database URL** from Step 2)*
+* **Key:** `EXPORT_KEY` | **Value:** *(Make up a secret password, like `MySecretPass2026` — you'll need this to download data later)*
+
+
+5. Click **Create Web Service**.
+6. Once the build finishes, Render will give you a live link at the top left (e.g., `https://smishing-training.onrender.com`). Add `/menu.html` to the end of that link to open your app!
+
+> ⚠️ **Important Note on Render's Free Database:** Render deletes free databases **30 days** after creation. Make sure to export your data (see instructions below) before your 30 days are up!
+
+---
+
+## 💻 Option B: Running & Editing on Your Own Computer (Local Setup)
+
+If you want to edit the text messages or change how the app looks using **VS Code**, follow these steps to run it privately on your machine.
+
+### 1. Check Node.js
+
+Open your terminal (in VS Code, press `Ctrl + `` or go to **Terminal > New Terminal**) and check your Node version:
+
 ```bash
 node --version
-npm --version
+
 ```
 
-Download from: https://nodejs.org/
+Make sure it shows **v24.22.1 or higher** (but below v25).
 
-The required version is also declared in `package.json` (`engines`) and `.node-version`, which is how Render knows which version to use when deploying.
+### 2. Download the Code & Install Helper Packages
 
-Download from: https://nodejs.org/
-
-### 2. Install Dependencies
-
-Navigate to the project directory and install required packages:
+In your terminal, run these commands one by one:
 
 ```bash
+git clone [https://github.com/YOUR-USERNAME/smishing-training-bz.git](https://github.com/YOUR-USERNAME/smishing-training-bz.git)
+cd smishing-training-bz
 npm install
+
 ```
 
-This will install:
-- `express` - Web server framework
-- `cors` - Enable cross-origin requests
-- `pg` - PostgreSQL client
-- `nodemon` - Auto-restart during development
+*(What does `npm install` do? It reads `package.json` and automatically downloads the backend tools the server needs, like `express` and `pg`).*
 
-### 3. Set Up a PostgreSQL Database
+### 3. Connect Your Database
 
-This project stores all statistics in PostgreSQL rather than local files, so a database is required before the server will start.
+Even when running locally, the server requires a PostgreSQL database to start. You can use the **External Database URL** from the Render database you created in Option A!
 
-- **For local development**, install PostgreSQL locally, or use a free hosted instance (e.g. Render's free PostgreSQL tier).
-- **For deployment**, see the [Deployment](#deployment) section below for creating a free database on Render.
+In your VS Code terminal, set your connection variables before starting the app:
 
-Set the following environment variables before starting the server:
+**On Mac / Linux:**
 
-| Variable | Required | Description |
-|---|---|---|
-| `DATABASE_URL` | Yes | Your PostgreSQL connection string |
-| `DATABASE_SSL` | No | Set to `false` to disable SSL (e.g. connecting to a local Postgres instance without SSL configured). Defaults to requiring SSL, which is what hosted providers like Render need. |
-| `EXPORT_KEY` | Recommended | A private string that protects the `/api/export` endpoint (see [API Endpoints](#api-endpoints)). Defaults to `changeme` if not set — **do not leave this as the default for any real deployment**, since it would let anyone download all participant data. |
+```bash
+export DATABASE_URL="paste_your_render_external_database_url_here"
+export EXPORT_KEY="MySecretPass2026"
 
-The server will refuse to start with a clear error message if `DATABASE_URL` isn't set.
+```
 
-### 4. Start the Server
+**On Windows (Command Prompt):**
 
-Run the server:
+```cmd
+set DATABASE_URL=paste_your_render_external_database_url_here
+set EXPORT_KEY=MySecretPass2026
+
+```
+
+*(Note: If you installed PostgreSQL directly on your own computer instead of using Render, also set `DATABASE_SSL=false`).*
+
+### 4. Start the Local Server
+
+Run:
 
 ```bash
 npm start
+
 ```
 
-You should see:
-```
+If everything worked, you will see:
+
+```text
 Database schema ready
 Server running on http://localhost:8000
+
 ```
 
-The required tables (`users`, `attempts`, `button_click_logs`) are created automatically on first startup if they don't already exist — no manual migration step is needed.
+Open your web browser and go to: **`http://localhost:8000/menu.html`**
 
-### 5. Access the Application
+*(Tip: If you are actively editing code, run `npm run dev` instead. This automatically restarts the server every time you save a file in VS Code!)*
 
-Open your browser and navigate to:
+---
 
-- **Training Menu**: http://localhost:8000/menu.html
+## ✏️ How to Customize the Training Scenarios
 
-## Usage
+You don't need to know how to code to add new text message scenarios!
 
-### For Students/Trainees
-
-1. **Start Training**:
-   - Open `menu.html` to see all available messages
-   - Click any message to practice individually
-   - Or open `index.html` for sequential training through all messages
-2. **Interact with Messages**:
-   - **Accept** - You trust this message (legitimate)
-   - **Block** - You think this is suspicious/smishing
-   - **Question** - View a hint pointing you toward what to look at, without revealing the answer
-3. **Get Feedback**:
-   - Immediate feedback on your choice, with an explanation specific to that message
-   - Progress tracking shows your accuracy
-4. **Track Progress**:
-   - View completed messages in the menu
-   - See your accuracy percentage
-   - Review which messages you got correct/incorrect
-
-### For Administrators/Instructors
-
-- Use the `/api/export` endpoint (see [API Endpoints](#api-endpoints)) to download a full snapshot of all participant data as JSON.
-- For direct SQL access (browsing, filtering, or exporting to CSV), connect a tool like pgAdmin or `psql` directly to your database — see the [Viewing and Exporting Data](#viewing-and-exporting-data) section below.
-
-## How Statistics are Saved
-
-### User Identification
-- Each user gets a unique ID on first visit, generated client-side (`user_<timestamp>_<random string>`)
-- Stored in the browser's `localStorage`, so it persists across sessions **on that browser only** — a participant using a different browser or device will be treated as a new, separate user
-- Name is not currently collected; users are labeled `User_<userId>` in statistics
-
-### What Gets Tracked
-- Every Accept/Block decision (correct or incorrect), stored in the `attempts` table
-- Every button press (Accept/Block/Question/Continue/Back), stored in the `button_click_logs` table for raw interaction logging
-- Timestamps for each attempt and click
-
-Note: clicking "Question" shows an in-app hint but is not currently sent to the server as a scored attempt — it won't appear in `attempts`, and won't affect a message's completion status.
-
-### Data Storage
-- **Local**: Browser `localStorage` (for the user's own in-progress state)
-- **Server**: PostgreSQL database (`users`, `attempts`, and `button_click_logs` tables)
-- **Persistent**: Survives server restarts and idle spin-downs, since data lives in the database rather than the web server's local filesystem
-- **Not permanent long-term**: if you're using Render's free PostgreSQL tier, the database itself expires 30 days after creation — see [Deployment](#deployment) for details on exporting before then
-
-## API Endpoints
-
-### Save Progress
-```http
-POST /api/save-progress
-Content-Type: application/json
-
-{
-  "userId": "user_123",
-  "messageId": 1,
-  "action": "block",
-  "correct": true,
-  "timestamp": "2024-02-11T10:00:00.000Z"
-}
-```
-Records a scored Accept/Block attempt. Returns a summary of that user's stats so far.
-
-### Log Button Click
-```http
-POST /api/log-button-click
-Content-Type: application/json
-
-{
-  "userId": "user_123",
-  "action": "accept"
-}
-```
-Records a single raw button-click event to the `button_click_logs` table. Used for interaction logging (every button press, including navigation), separate from the scored attempts saved via `/api/save-progress`.
-
-### Get User Statistics
-```http
-GET /api/user-stats/:userId
-```
-Returns the stored statistics object for a single user (or `{ "success": false, "message": "User not found" }` if no record exists).
-
-### Export All Data
-```http
-GET /api/export?key=YOUR_EXPORT_KEY
-```
-Downloads a complete snapshot of every user's data as a timestamped JSON file, shaped like:
-
-```json
-{
-  "users": [
-    {
-      "userId": "user_1234567890_abc123",
-      "userName": "User_user_1234567890_abc123",
-      "firstAttempt": "2024-02-11T10:00:00.000Z",
-      "lastActivity": "2024-02-11T10:15:00.000Z",
-      "attempts": [
-        {
-          "messageId": 1,
-          "action": "block",
-          "correct": true,
-          "timestamp": "2024-02-11T10:00:00.000Z"
-        }
-      ],
-      "summary": {
-        "totalAttempts": 5,
-        "correctAnswers": 4,
-        "incorrectAnswers": 1,
-        "questionsAsked": 0,
-        "messagesCompleted": [1, 2, 3, 4, 5]
-      }
-    }
-  ]
-}
-```
-
-Requires the `key` query parameter to match your `EXPORT_KEY` environment variable, or the request is rejected with a 403.
-
-Notes on the data:
-- `questionsAsked` currently always stays at 0 since Question clicks aren't sent to the server as scored attempts (see "What Gets Tracked" above).
-- `messagesCompleted` is not deduplicated — a message attempted more than once will appear multiple times in the array.
-
-## Viewing and Exporting Data
-
-Besides `/api/export`, you can connect directly to the PostgreSQL database with any standard Postgres client:
-
-- **pgAdmin** (GUI): register a new server using your database's **external** connection details (hostname, port, database, username, password — available from your hosting provider's dashboard). Browse tables under Databases > your database > Schemas > public > Tables, or run custom SQL via the Query Tool.
-- **`psql`** (command line): `psql -h <host> -p 5432 -U <username> -d <database>`
-
-Useful queries:
-```sql
-SELECT * FROM users;
-SELECT * FROM attempts ORDER BY ts DESC LIMIT 50;
-SELECT user_id, COUNT(*) FROM attempts GROUP BY user_id;
-```
-
-To export a table to CSV in pgAdmin: right-click the table > Import/Export Data > Export, format CSV, check "Header".
-
-To back up the entire database (schema + data) for safekeeping or migrating to a new instance before it expires: right-click the database itself > Backup, format Plain or Custom.
-
-## Customization
-
-### Adding More Messages
-
-Edit `messages.json`. Each message needs a `correctFeedback`, `questionFeedback`, and `incorrectFeedback` string, plus a `cues` array shown after the answer:
+1. Open **`messages.json`** in **VS Code**.
+2. Scroll to the bottom of the list and add a comma `,` after the last closing curly brace `}`.
+3. Copy and paste this template, then fill in your own scenario:
 
 ```json
 {
@@ -249,57 +197,121 @@ Edit `messages.json`. Each message needs a `correctFeedback`, `questionFeedback`
     "Requests credentials"
   ],
   "questionFeedback": "Check the web address closely and think about whether this matches how PayPal normally contacts you.",
-  "correctFeedback": "Good catch! The domain 'paypal-security-check.net' isn't PayPal's real domain (paypal.com), and legitimate account issues are handled by logging in directly through the app or official site.",
-  "incorrectFeedback": "This is smishing! The URL doesn't match PayPal's real domain, and the message uses urgency to pressure you into clicking without checking carefully."
+  "correctFeedback": "Good catch! The domain 'paypal-security-check.net' isn't PayPal's real domain (paypal.com).",
+  "incorrectFeedback": "This is smishing! The URL doesn't match PayPal's real domain, and it uses urgency to pressure you."
 }
+
 ```
 
-Since `correctAction` only ever has two possible values (`accept` or `block`), there's only ever one possible wrong action per message — so `incorrectFeedback` is a single string rather than one per action.
+* **`id`:** Must be a unique number (e.g., 7, 8, 9...).
+* **`correctAction`:** Must be either `"block"` (for scams) or `"accept"` (for safe, real messages).
+* **Save the file** (`Ctrl + S` or `Cmd + S`), push your changes to GitHub, and Render will automatically update your live website!
 
-### Changing Server Port
+---
 
-Edit `server.js`:
+## ⚙️ How the System Works (Architecture & Data Flow)
 
-```javascript
-const PORT = 8000; // Change to your preferred port
+If you want to modify how the app behaves, it helps to understand how the **Frontend** (what the user sees) talks to the **Backend** (the server and database):
+
+1. **Anonymous User Tracking (`localStorage`):** When someone opens the site for the first time, the browser automatically generates a random ID (e.g., `user_1707645600_abc123`) and saves it in their browser's local storage. No names, emails, or logins are required. *(Note: Because this is saved to the browser, switching to a different phone or computer creates a new ID).*
+2. **Scored Attempts vs. Raw Clicks:** 
+   * Clicking **Accept** or **Block** counts as a **scored attempt**. This updates the user's progress bar and is saved to the `attempts` database table.
+   * Clicking **Question** (hints), **Continue**, or **Back** does not affect the user's score, but is still recorded in the `button_click_logs` table so researchers can see how often people ask for hints.
+3. **Automatic Database Setup:** You do not need to manually build database tables. The first time `server.js` starts up, it automatically checks your PostgreSQL database and creates the three required tables (`users`, `attempts`, and `button_click_logs`) if they aren't there yet.
+
+---
+
+## 🔌 API Endpoints (Backend Reference)
+
+The frontend web pages (`index.html` and `menu.html`) communicate with `server.js` behind the scenes using the following API endpoints. If you are building custom scripts or modifying `script.js`, this is how data moves back and forth:
+
+### 1. Save a Scored Answer
+* **Endpoint:** `POST /api/save-progress`
+* **What it does:** Saves a user's **Accept** or **Block** decision to the `attempts` table and returns their updated overall score summary.
+* **Example Data Sent to Server:**
+```json
+  {
+    "userId": "user_123",
+    "messageId": 1,
+    "action": "block",
+    "correct": true,
+    "timestamp": "2024-02-11T10:00:00.000Z"
+  }
+
 ```
 
-No changes are needed in `script.js` — it derives the API URL automatically from `window.location.origin`, so it will follow whatever port the page is served on.
+### 2. Log Raw Button Interactions
 
-## Deployment
+* **Endpoint:** `POST /api/log-button-click`
+* **What it does:** Records every button press (`accept`, `block`, `question`, `continue`, `back`) to the `button_click_logs` table for behavioral tracking, separate from graded scores.
+* **Example Data Sent to Server:**
+```json
+{
+  "userId": "user_123",
+  "action": "question"
+}
 
-This project is designed to run on any host that supports a persistent Node.js process plus a PostgreSQL database. [Render](https://render.com) has a free tier that supports both.
-
-1. **Push your project to GitHub** — Render deploys from a connected Git repository.
-2. **Create a free PostgreSQL database** on Render (New > PostgreSQL). Once it's provisioned, copy its **Internal Database URL** (for your web service to use) and note its **External** connection details separately (for connecting your own tools like pgAdmin, since Internal URLs only resolve inside Render's network).
-3. **Create a Web Service** on Render (New > Web Service), connect your repo, and set:
-   - Build command: `npm install`
-   - Start command: `npm start`
-4. **Set environment variables** on the web service: `DATABASE_URL` (the Internal Database URL from step 2) and `EXPORT_KEY` (a private string you choose).
-5. **Deploy**, then verify by visiting `https://your-app-name.onrender.com/menu.html`.
-
-### Important: free-tier database expiration
-
-Render's free PostgreSQL databases are deleted 30 days after creation. Export your data well before that deadline — don't wait until the last day, in case something goes wrong with the export. See [Viewing and Exporting Data](#viewing-and-exporting-data) above for export options.
-
-### Development
-
-With auto-restart on file changes:
-
-```bash
-npm run dev
 ```
 
-## Security Notes
+### 3. Check a Single User's Progress
 
-- Keep your `EXPORT_KEY` private — anyone with it can download all participant data via `/api/export`.
-- This is a research prototype, not a hardened production system. For any deployment beyond a small, trusted study:
-  - Add proper user authentication
-  - Restrict database network access rather than allowing connections from anywhere
-  - Implement rate limiting
-  - Add stricter input validation
-  - Rotate `EXPORT_KEY` and database credentials periodically
+* **Endpoint:** `GET /api/user-stats/:userId`
+* **What it does:** Fetches the saved statistics for one specific user so `menu.html` can display which messages they have already completed and their accuracy percentage. *(Returns `User not found` if they haven't answered anything yet).*
 
-## Credits
+### 4. Download All Participant Data
 
-Based on the What.Hack theoretical framework for cybersecurity awareness training through role-playing and situated learning.
+* **Endpoint:** `GET /api/export?key=YOUR_EXPORT_KEY`
+* **What it does:** Downloads a complete, timestamped `.json` snapshot of every user, their individual attempts, and their summary totals.
+* **Security:** You must include `?key=` matching the `EXPORT_KEY` environment variable you set on Render/your computer, or the server will block the download (`403 Forbidden`).
+* **Good to Know About the Exported File:**
+* `questionsAsked` will currently show `0` in the summary block because hint clicks are stored separately in `button_click_logs` rather than scored `attempts`.
+* `messagesCompleted` lists every attempt in order—if a user retries Message #1 three times, `1` will appear three times in that list.
+
+---
+
+## 📊 Viewing & Downloading Student Results
+
+Every time someone uses the app, they are assigned an anonymous ID saved in their browser (e.g., `User_user_12345`). You can view their answers in two ways:
+
+### Method 1: Quick Browser Download (JSON)
+
+Visit this link in your browser (replace the domain and `YOUR_EXPORT_KEY` with your own):
+
+```text
+[https://your-app-name.onrender.com/api/export?key=YOUR_EXPORT_KEY](https://your-app-name.onrender.com/api/export?key=YOUR_EXPORT_KEY)
+
+```
+
+This will immediately download a `.json` file containing every user's attempts, timestamps, and accuracy summary.
+
+### Method 2: Visual Spreadsheet View using pgAdmin (Export to CSV/Excel)
+
+If you want to view tables or export data to Excel:
+
+1. Open **pgAdmin** on your computer.
+2. Right-click **Servers** (top left) > **Register** > **Server**.
+3. Under the **General** tab, give it a name (e.g., `Smishing Study`).
+4. Under the **Connection** tab, paste the **External** details from your Render Database dashboard:
+* **Host name/address**
+* **Port** (usually `5432`)
+* **Maintenance database**
+* **Username** & **Password**
+
+
+5. Click **Save**.
+6. In the left sidebar, expand: **Your Server > Databases > your_database > Schemas > public > Tables**.
+7. You will see three tables:
+* `users` (List of participants)
+* `attempts` (Every Accept/Block answer and whether it was right or wrong)
+* `button_click_logs` (Every button clicked, including hints and navigation)
+
+
+8. **To export to Excel/CSV:** Right-click any table (like `attempts`) > **Import/Export Data** > toggle to **Export** > choose **CSV** format > turn **Header** ON > click **OK**.
+
+---
+
+## 🔒 Security & Troubleshooting Tips
+
+* **Server won't start?** Double-check that your `DATABASE_URL` environment variable is set properly. The server will refuse to run without a database connection.
+* **Keep your `EXPORT_KEY` secret:** Anyone who guesses this key can download your participant data. Never share your public URL with `?key=...` attached to students!
+* **Research Use Note:** This tool was built as a research prototype based on the *What.Hack* cybersecurity learning framework. Because user IDs are stored in browser `localStorage`, if a student switches from their phone to their laptop, the app will count them as two separate users.
